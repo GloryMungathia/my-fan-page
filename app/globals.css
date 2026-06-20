@@ -1,0 +1,29 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: antiquewhite;
+  background:white; 
+  padding: 2rem;
+  background-image:url(/BACK1.jpg);  
+  
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  color: antiquewhite;
+  justify-content: center;
+  text-align: center;
+  font-style: italic;
+}
+.tag{
+  font-size: 1rem;
+  
+}

@@ -1,0 +1,178 @@
+/* .page {
+  
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.slideImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.heroText {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+}
+
+.heroText h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.textSection {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.card {
+  max-width: 48rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+}
+
+.card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: #d1d5db;
+  line-height: 1.7;
+  font-size: 1.05rem;
+} */
+
+
+.page {
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+   /* Dark canvas fallback */
+}
+
+/* Hard frame allocation for your moving media */
+.slideshowContainer {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden; /* Hides horizontal slide overflow overflow */
+}
+
+/* Continuous horizontal track across 4 image screens */
+.sliderTrack {
+  display: flex;
+  width: 400%; /* 4 images * 100% viewport span */
+  height: 100%;
+  animation: arsenalSlide 16s infinite ease-in-out;
+}
+
+/* Individual box sizing container */
+.slideFrame {
+  width: 25%; /* Exactly 1 full view frame wide (100% total track / 4 images) */
+  height: 100%;
+  position: relative;
+}
+
+.slideImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 
+  TIMELINE: 
+  Each picture holds perfectly for 20% of the timeline, then shifts cleanly 
+*/
+@keyframes arsenalSlide {
+  0%, 20% { transform: translateX(0); }
+  25%, 45% { transform: translateX(-25%); }
+  50%, 70% { transform: translateX(-50%); }
+  75%, 95% { transform: translateX(-75%); }
+  100% { transform: translateX(0); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  
+  z-index: 5;
+}
+
+.heroText {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 10;
+}
+
+.heroText h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Text layout stays below the slideshow container layout context */
+.textSection {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.card {
+  max-width: 48rem;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+}
+
+.card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.card p {
+  color: #d1d5db;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
